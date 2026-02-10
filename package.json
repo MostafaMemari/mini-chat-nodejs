@@ -4,19 +4,22 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/benjammin4dayz/nodejs-chat-app"
+    "url": "https://github.com/MostafaMemari/mini-chat-nodejs"
   },
   "license": "MIT",
-  "author": "benjammin4dayz",
-  "main": "app/index.js",
+  "author": "MostafaMemari",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node app/index.js",
-    "dev": "nodemon --watch .env --watch ./app --ignore ./app/public",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "tailwind": "tailwindcss -i ./src/public/styles/input.css -o ./src/public/styles/output.css --watch",
     "docker:build": "bash ./build-image.sh"
   },
   "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
     "dotenv": "^16.4.5",
     "serve-static": "^1.15.0",
+    "tailwindcss": "^4.1.18",
     "ws": "^8.18.0"
   },
   "devDependencies": {

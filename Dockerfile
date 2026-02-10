@@ -1,11 +1,12 @@
-FROM alpine:3.20.1
+FROM node:20-alpine
 
-RUN apk add --no-cache nodejs npm
+WORKDIR /app
 
-WORKDIR /usr/src
-COPY ./app ./app
-COPY ./package*.json ./
-RUN npm ci
+COPY package*.json ./
+RUN npm install --registry=https://registry.npmmirror.com --production
 
-EXPOSE 80
-CMD ["npm", "start"]
+COPY . .
+
+EXPOSE 5500
+
+CMD ["npm", "run", "start"]
